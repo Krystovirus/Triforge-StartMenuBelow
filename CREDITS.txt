@@ -1,0 +1,2 @@
+Start menu on the lower screen, by Krystovirus. MIT license.
+Made with Triforge's mod API. It holds no picture and no text of the game: the pictures are asked from the game while it runs.

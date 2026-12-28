@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/_/StartMenuBelow</PathMap>
+  </PropertyGroup>
+
+  <!-- The game's folder, the one with Triforge.Api.dll: dotnet build -c Release -p:TriforgeDir=FOLDER -->
+  <Target Name="NeedsTriforge" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(TriforgeDir)/Triforge.Api.dll')">
+    <Error Text="Say where Triforge is, the folder with Triforge.Api.dll: dotnet build -c Release -p:TriforgeDir=FOLDER" />
+  </Target>
+  <ItemGroup>
+    <Reference Include="$(TriforgeDir)/Triforge.Api.dll;$(TriforgeDir)/Triforge.Presentation.dll;$(TriforgeDir)/MonoGame.Framework.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- the package's credits go beside the mod -->
+  <ItemGroup>
+    <None Include="CREDITS.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
